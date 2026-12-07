@@ -110,7 +110,8 @@ select{border:2px solid var(--line);border-radius:14px;background:var(--cream)}
 .ph:focus-within,select:focus{border-color:var(--navy)}
 .note{font-size:13px;color:var(--mut);margin-top:10px}
 #msg{margin-top:14px;font-weight:700;display:none;padding:14px;border-radius:12px}
-#msg.ok{display:block;background:#E7F8EC;color:#11702F}#msg.er{display:block;background:#FDE8E8;color:#B3070F}
+#msg.ok{display:block;background:#E7F8EC;color:#11702F}.ost{margin-top:12px;padding:12px;border-radius:10px;font-weight:700}.ost.w{background:#fff8d6;color:#7a5b00}.ost.ok{background:#d6f5df;color:#0b5a24}.ost.er{background:#FDE8E8;color:#B3070F}
+#msg.er{display:block;background:#FDE8E8;color:#B3070F}
 /* ussd */
 .codes{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
 .cd{background:#fff;border-radius:18px;padding:18px;box-shadow:var(--sh);display:flex;flex-direction:column;gap:10px}
@@ -399,12 +400,12 @@ const RU = {
  u24:"Включить ожидание вызова",u25:"Отключить ожидание вызова",u26:"Статус ожидания вызова",n_note:"номер — куда переадресовать звонки",
  q4:"На 3 месяца, без забот",s2:"Укажите номер Вавилон<span>Пакет подключится на этот номер</span>",
  copy:"Нусха",call:"Занг",copied:"Нусхабардорӣ шуд",
- ok:"✅ Дархост №{id} қабул шуд!",bad:"Рақамро дуруст нависед (9 рақам).",nob:"Танҳо рақамҳои Вавилон-Мобайл: 71, 75, 98, 918, 94, 17.",eta:"⏱ Одатан дар 2–10 дақиқа пайваст мешавад. Тавозун: *2001#",hno:"❌ Ин рақами Вавилон-Мобайл нест",hok:"✅ Рақами Вавилон-Мобайл",err:"Хатогӣ рух дод. Дархостро тавассути боти Telegram фиристед.",lim:"Дархостҳо аз ҳад зиёданд. Баъдтар кӯшиш кунед.",
+ ok:"✅ Дархост №{id} қабул шуд!",bad:"Рақамро дуруст нависед (9 рақам).",nob:"Танҳо рақамҳои Вавилон-Мобайл: 71, 75, 98, 918, 94, 17.",eta:"⏱ Одатан дар 2–10 дақиқа пайваст мешавад. Тавозун: *2001#",st_w:"⏳ Дархост дар навбат — ҳозир пайваст мекунем. Ҷавоб ҳамин ҷо пайдо мешавад.",st_done:"🎉 Пайваст шуд! Бастаи шумо фаъол аст. Санҷиши боқимонда: <b>{u}</b>",st_nb:"❌ Маблағ кофӣ нест. Тавозунро ба {p} сомонӣ пур кунед ва «Дубора»-ро пахш кунед.",st_rt:"Дубора — тавозун пур шуд",hno:"❌ Ин рақами Вавилон-Мобайл нест",hok:"✅ Рақами Вавилон-Мобайл",err:"Хатогӣ рух дод. Дархостро тавассути боти Telegram фиристед.",lim:"Дархостҳо аз ҳад зиёданд. Баъдтар кӯшиш кунед.",
  rec:"Ба шумо мувофиқ: "
 };
-const RUx={copy:"Копировать",call:"Позвонить",copied:"Скопировано",ok:"✅ Заявка №{id} принята!",bad:"Введите номер правильно (9 цифр).",nob:"Только номера Вавилон-Мобайл: 71, 75, 98, 918, 94, 17.",eta:"⏱ Обычно подключаем за 2–10 минут. Баланс: *2001#",hno:"❌ Это не номер Вавилон-Мобайл",hok:"✅ Номер Вавилон-Мобайл",err:"Ошибка. Отправьте через Telegram-бот.",lim:"Слишком много заявок. Попробуйте позже.",rec:"Вам подходит: ",tgw:"Чтобы получить ответ (подключено или не хватает баланса), нажмите кнопку:",tgb:"Получить ответ в Telegram"};
+const RUx={copy:"Копировать",call:"Позвонить",copied:"Скопировано",ok:"✅ Заявка №{id} принята!",bad:"Введите номер правильно (9 цифр).",nob:"Только номера Вавилон-Мобайл: 71, 75, 98, 918, 94, 17.",eta:"⏱ Обычно подключаем за 2–10 минут. Баланс: *2001#",st_w:"⏳ Заявка в очереди — сейчас подключим. Ответ появится здесь.",st_done:"🎉 Подключено! Пакет активен. Проверка остатка: <b>{u}</b>",st_nb:"❌ Не хватает баланса. Пополните на {p} сомони и нажмите «Повторить».",st_rt:"Повторить — баланс пополнен",hno:"❌ Это не номер Вавилон-Мобайл",hok:"✅ Номер Вавилон-Мобайл",err:"Ошибка. Отправьте через Telegram-бот.",lim:"Слишком много заявок. Попробуйте позже.",rec:"Вам подходит: ",tgw:"Чтобы получить ответ (подключено или не хватает баланса), нажмите кнопку:",tgb:"Получить ответ в Telegram"};
 Object.assign(RU,RUx);
-const TJ = {sh_t:"Бастаҳои интернетии Вавилон-Мобайл: 30 000 МБ — 60 сомонӣ, бе ивази тариф.",wab:"Ҷавоб дар WhatsApp",waw:"Ё ба мо дар WhatsApp нависед:",u_pop:"Маъмул",u_mo:"дар як моҳ",u_q:"Ҷустуҷӯ: тавозун, гудок, дақиқа, SMS…",tgw:"Барои гирифтани ҷавоб (пайваст шуд ё маблағ кофӣ нест) тугмаро пахш кунед:",tgb:"Ҷавобро дар Telegram гиред",copy:"Нусха",call:"Занг",copied:"Нусхабардорӣ шуд",ok:"✅ Дархост №{id} қабул шуд!",bad:"Рақамро дуруст нависед (9 рақам).",nob:"Танҳо рақамҳои Вавилон-Мобайл: 71, 75, 98, 918, 94, 17.",eta:"⏱ Одатан дар 2–10 дақиқа пайваст мешавад. Тавозун: *2001#",hno:"❌ Ин рақами Вавилон-Мобайл нест",hok:"✅ Рақами Вавилон-Мобайл",err:"Хатогӣ рух дод. Дархостро тавассути боти Telegram фиристед.",lim:"Дархостҳо аз ҳад зиёданд. Баъдтар кӯшиш кунед.",rec:"Ба шумо мувофиқ: ",
+const TJ = {sh_t:"Бастаҳои интернетии Вавилон-Мобайл: 30 000 МБ — 60 сомонӣ, бе ивази тариф.",wab:"Ҷавоб дар WhatsApp",waw:"Ё ба мо дар WhatsApp нависед:",u_pop:"Маъмул",u_mo:"дар як моҳ",u_q:"Ҷустуҷӯ: тавозун, гудок, дақиқа, SMS…",tgw:"Барои гирифтани ҷавоб (пайваст шуд ё маблағ кофӣ нест) тугмаро пахш кунед:",tgb:"Ҷавобро дар Telegram гиред",copy:"Нусха",call:"Занг",copied:"Нусхабардорӣ шуд",ok:"✅ Дархост №{id} қабул шуд!",bad:"Рақамро дуруст нависед (9 рақам).",nob:"Танҳо рақамҳои Вавилон-Мобайл: 71, 75, 98, 918, 94, 17.",eta:"⏱ Одатан дар 2–10 дақиқа пайваст мешавад. Тавозун: *2001#",st_w:"⏳ Дархост дар навбат — ҳозир пайваст мекунем. Ҷавоб ҳамин ҷо пайдо мешавад.",st_done:"🎉 Пайваст шуд! Бастаи шумо фаъол аст. Санҷиши боқимонда: <b>{u}</b>",st_nb:"❌ Маблағ кофӣ нест. Тавозунро ба {p} сомонӣ пур кунед ва «Дубора»-ро пахш кунед.",st_rt:"Дубора — тавозун пур шуд",hno:"❌ Ин рақами Вавилон-Мобайл нест",hok:"✅ Рақами Вавилон-Мобайл",err:"Хатогӣ рух дод. Дархостро тавассути боти Telegram фиристед.",lim:"Дархостҳо аз ҳад зиёданд. Баъдтар кӯшиш кунед.",rec:"Ба шумо мувофиқ: ",
  c_bal:"Тавозун ва бақия",c_mob:"МобиТОН (гудок)",c_help:"Ёрӣ",
  u1:"Санҷиши тавозун",u2:"Бақияи баста",u3:"Бақияи бастаи 60 000 МБ",u4:"Квота",u5:"Хароҷоти интернет",u6:"Охирин пардохт",
  c_fw:"Интиқоли занг (переадресация)",c_who:"Кӣ занг зад ва рақами пинҳон",c_wait:"Интизории занг",
@@ -461,13 +462,27 @@ $("#form").onsubmit=async e=>{
   try{
     const r=await fetch(API+"/order",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({phone:ph,pkg:$("#fpk").value})});
     const d=await r.json();
-    if(d.ok){ev("generate_lead",{value:P[$("#fpk").value]?.[2],currency:"TJS"});m.className="ok";m.innerHTML=t("ok").replace("{id}",d.id)+'<br><small>'+t("eta")+'</small>'+(d.tg?'<br><br>'+t("tgw")+'<br><a class="btn b-navy" style="margin-top:10px;width:100%" target="_blank" rel="noopener" href="'+d.tg+'">✈️ '+t("tgb")+'</a>':"")+'<a class="btn" style="margin-top:8px;width:100%;background:#25D366;color:#fff" target="_blank" rel="noopener" href="https://wa.me/992918210100?text='+encodeURIComponent("Ассалому алейкум! Дархост №"+d.id+" аз basta.tj, рақам: "+ph)+'">💬 '+t("wab")+'</a>';$("#fph").value=""}
+    if(d.ok){ev("generate_lead",{value:P[$("#fpk").value]?.[2],currency:"TJS"});m.className="ok";m.innerHTML=t("ok").replace("{id}",d.id)+'<br><small>'+t("eta")+'</small>'+(d.tg?'<br><br>'+t("tgw")+'<br><a class="btn b-navy" style="margin-top:10px;width:100%" target="_blank" rel="noopener" href="'+d.tg+'">✈️ '+t("tgb")+'</a>':"")+'<a class="btn" style="margin-top:8px;width:100%;background:#25D366;color:#fff" target="_blank" rel="noopener" href="https://wa.me/992918210100?text='+encodeURIComponent("Ассалому алейкум! Дархост №"+d.id+" аз basta.tj, рақам: "+ph)+'">💬 '+t("wab")+'</a><div id="ost" class="ost w">'+t("st_w")+'</div>';$("#fph").value="";if(d.tok)watch(d.id,d.tok)}
     else{m.className="er";m.textContent=d.err==="limit"?t("lim"):t("bad")}
   }catch(_){m.className="er";m.innerHTML=t("err")+' <a href="https://t.me/babilon_packet_bot" style="text-decoration:underline">@babilon_packet_bot</a>'}
   btn.disabled=false;
 };
 const PAGE=location.pathname.startsWith("/ru")?"ru":"tj";
 setLang(PAGE);
+/*ST*/const SK="bb_ord";const LS=(f,...a)=>{try{return localStorage[f](...a)}catch(_){return null}};
+async function watch(id,tok,n=0){
+  LS("setItem",SK,JSON.stringify({id,tok,ts:Date.now()}));
+  const o=$("#ost");if(!o)return;
+  try{const j=await (await fetch(API+"/status?id="+id+"&tok="+tok)).json();
+    if(j.st==="done"){o.className="ost ok";o.innerHTML=t("st_done").replace("{u}",j.ussd);LS("removeItem",SK);return}
+    if(j.st==="nobal"){o.className="ost er";o.innerHTML=t("st_nb").replace("{p}",j.price)+'<button type="button" class="btn b-navy" style="width:100%;margin-top:10px" onclick="retryO('+id+',\''+tok+'\')">🔁 '+t("st_rt")+'</button>';return}
+    if(j.st==="none"){LS("removeItem",SK);o.remove();return}
+    o.className="ost w";o.innerHTML=t("st_w")}catch(_){}
+  if(n<180)setTimeout(()=>watch(id,tok,n+1),10000)
+}
+async function retryO(id,tok){const o=$("#ost");o.className="ost w";o.innerHTML=t("st_w");try{await fetch(API+"/retry",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({id,tok})})}catch(_){}setTimeout(()=>watch(id,tok),3000)}
+try{const s=JSON.parse(LS("getItem",SK)||"null");if(s&&Date.now()-s.ts<864e5){const m=$("#msg");m.className="ok";m.innerHTML=t("ok").replace("{id}",s.id)+'<div id="ost" class="ost w">'+t("st_w")+'</div>';watch(s.id,s.tok)}}catch(_){}
+/*/ST*/
 fetch(API+"/packages").then(r=>r.json()).then(j=>{if(j&&Object.keys(j).length){for(const k in P)if(!j[k])delete P[k];Object.assign(P,j);renderPk()}}).catch(()=>{});
 const SURL=location.origin+(PAGE==="ru"?"/ru/":"/");
 $("#shwa").href="https://wa.me/?text="+encodeURIComponent(t("sh_t")+" "+SURL);
