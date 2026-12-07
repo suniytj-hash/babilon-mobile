@@ -50,6 +50,7 @@ nav a:hover{color:var(--red)}
 .lang button{border:0;background:none;padding:7px 10px;font:700 12px Inter;cursor:pointer;color:var(--mut)}
 .lang button.on{background:var(--navy);color:#fff}
 @media(max-width:820px){nav{display:none}.lang{margin-left:auto}}
+.hph{margin-left:16px;display:flex;align-items:center;gap:6px;font-weight:800;font-size:15px;color:var(--navy);white-space:nowrap}.hph svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.fpk{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}.fpk button{border:2px solid var(--line);background:#fff;border-radius:12px;padding:10px 12px;text-align:left;font:inherit;cursor:pointer;position:relative}.fpk button b{display:block;color:var(--navy);font-size:15px}.fpk button small{color:var(--mut);font-size:12px}.fpk button.on{border-color:var(--navy);background:#fff8d6;box-shadow:0 0 0 2px var(--navy) inset}.fpk button i{position:absolute;top:6px;right:8px;font-style:normal;font-size:10px;font-weight:800;color:#fff;background:var(--red);border-radius:6px;padding:1px 5px}@media(max-width:820px){.hph{margin-left:auto}.lang{margin-left:10px}}@media(max-width:380px){.hph span{font-size:13px}header img{height:38px}}
 @media(max-width:480px){.brand{display:none}}
 /* hero */
 .hero{background:radial-gradient(1200px 500px at 80% -10%,var(--y) 0,transparent 60%),linear-gradient(180deg,var(--y2),var(--cream));padding:56px 0 72px;overflow:hidden}
@@ -201,6 +202,7 @@ footer b{color:#fff}
   <img src="/logo.webp" alt="Вавилон-Мобайл">
   <div class="brand"><b>Вавилон-Мобайл</b><small data-t="dealer">Дилер · Бастаҳои интернетӣ</small></div>
   <nav><a href="#pk" data-t="n1">Бастаҳо</a><a href="#ussd" data-t="n2">USSD-кодҳо</a><a href="#guide" data-t="n3">Дастурҳо</a><a href="#faq" data-t="n4">Саволҳо</a></nav>
+  <a class="hph" href="tel:+992918210100" aria-label="918 21 01 00"><svg viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 005 5L15 13l5 2v4a2 2 0 01-2 2A16 16 0 013 6a2 2 0 012-2"/><path d="M15 3a6 6 0 016 6M15 7a2 2 0 012 2"/></svg><span>918 21 01 00</span></a>
   <div class="lang"><button data-l="tj" class="on">TJ</button><button data-l="ru">RU</button></div>
 </div></header>
 
@@ -216,8 +218,8 @@ footer b{color:#fff}
   <div class="hcard">
     <span class="hit">ХИТ</span>
     <div data-t="hc_d" style="font-weight:700;color:#c9c6ea">30 рӯз</div>
-    <div class="big">30 000 <small>МБ</small></div>
-    <div class="row"><div><div class="pr">60 <small style="font-size:16px" data-t="som">сомонӣ</small></div></div><a href="#order" class="btn b-y" onclick="pick('a2')" data-t="take">Гирифтан</a></div>
+    <div class="big"><span id="hmb">30 000</span> <small>МБ</small></div>
+    <div class="row"><div><div class="pr"><span id="hpr">60</span> <small style="font-size:16px" data-t="som">сомонӣ</small></div></div><a href="#order" class="btn b-y" onclick="pick('a2')" data-t="take">Гирифтан</a></div>
   </div>
 </div></section>
 
@@ -252,7 +254,7 @@ footer b{color:#fff}
     </ol>
   </div>
   <form id="form">
-    <div class="f"><label data-t="f_pk">Баста</label><select id="fpk"></select></div>
+    <div class="f"><label data-t="f_pk">Баста</label><div class="fpk" id="fpkc"></div><select id="fpk" hidden></select></div>
     <div class="f"><label data-t="f_ph">Рақами Вавилон</label><small style="display:block;color:var(--mut);margin:-2px 0 6px" data-t="f_op">Танҳо рақамҳои Вавилон-Мобайл: 71, 75, 98, 918, 94, 17</small><div class="ph"><span>+992</span><input id="fph" inputmode="numeric" maxlength="12" placeholder="98 123 45 67" required></div><small id="fhint" style="display:block;min-height:18px;margin-top:6px;font-weight:700"></small></div>
     <button class="btn b-navy" style="width:100%" id="fbtn" data-t="f_b">Фиристодани дархост</button>
     <p class="note" data-t="f_n">Пеш аз дархост тавозунро санҷед: маблағ бояд барои баста кифоя бошад.</p>
@@ -397,12 +399,12 @@ const RU = {
  u24:"Включить ожидание вызова",u25:"Отключить ожидание вызова",u26:"Статус ожидания вызова",n_note:"номер — куда переадресовать звонки",
  q4:"На 3 месяца, без забот",s2:"Укажите номер Вавилон<span>Пакет подключится на этот номер</span>",
  copy:"Нусха",call:"Занг",copied:"Нусхабардорӣ шуд",
- ok:"✅ Дархост №{id} қабул шуд!",bad:"Рақамро дуруст нависед (9 рақам).",nob:"Танҳо рақамҳои Вавилон-Мобайл: 71, 75, 98, 918, 94, 17.",hno:"❌ Ин рақами Вавилон-Мобайл нест",hok:"✅ Рақами Вавилон-Мобайл",err:"Хатогӣ рух дод. Дархостро тавассути боти Telegram фиристед.",lim:"Дархостҳо аз ҳад зиёданд. Баъдтар кӯшиш кунед.",
+ ok:"✅ Дархост №{id} қабул шуд!",bad:"Рақамро дуруст нависед (9 рақам).",nob:"Танҳо рақамҳои Вавилон-Мобайл: 71, 75, 98, 918, 94, 17.",eta:"⏱ Одатан дар 2–10 дақиқа пайваст мешавад. Тавозун: *2001#",hno:"❌ Ин рақами Вавилон-Мобайл нест",hok:"✅ Рақами Вавилон-Мобайл",err:"Хатогӣ рух дод. Дархостро тавассути боти Telegram фиристед.",lim:"Дархостҳо аз ҳад зиёданд. Баъдтар кӯшиш кунед.",
  rec:"Ба шумо мувофиқ: "
 };
-const RUx={copy:"Копировать",call:"Позвонить",copied:"Скопировано",ok:"✅ Заявка №{id} принята!",bad:"Введите номер правильно (9 цифр).",nob:"Только номера Вавилон-Мобайл: 71, 75, 98, 918, 94, 17.",hno:"❌ Это не номер Вавилон-Мобайл",hok:"✅ Номер Вавилон-Мобайл",err:"Ошибка. Отправьте через Telegram-бот.",lim:"Слишком много заявок. Попробуйте позже.",rec:"Вам подходит: ",tgw:"Чтобы получить ответ (подключено или не хватает баланса), нажмите кнопку:",tgb:"Получить ответ в Telegram"};
+const RUx={copy:"Копировать",call:"Позвонить",copied:"Скопировано",ok:"✅ Заявка №{id} принята!",bad:"Введите номер правильно (9 цифр).",nob:"Только номера Вавилон-Мобайл: 71, 75, 98, 918, 94, 17.",eta:"⏱ Обычно подключаем за 2–10 минут. Баланс: *2001#",hno:"❌ Это не номер Вавилон-Мобайл",hok:"✅ Номер Вавилон-Мобайл",err:"Ошибка. Отправьте через Telegram-бот.",lim:"Слишком много заявок. Попробуйте позже.",rec:"Вам подходит: ",tgw:"Чтобы получить ответ (подключено или не хватает баланса), нажмите кнопку:",tgb:"Получить ответ в Telegram"};
 Object.assign(RU,RUx);
-const TJ = {sh_t:"Бастаҳои интернетии Вавилон-Мобайл: 30 000 МБ — 60 сомонӣ, бе ивази тариф.",wab:"Ҷавоб дар WhatsApp",waw:"Ё ба мо дар WhatsApp нависед:",u_pop:"Маъмул",u_mo:"дар як моҳ",u_q:"Ҷустуҷӯ: тавозун, гудок, дақиқа, SMS…",tgw:"Барои гирифтани ҷавоб (пайваст шуд ё маблағ кофӣ нест) тугмаро пахш кунед:",tgb:"Ҷавобро дар Telegram гиред",copy:"Нусха",call:"Занг",copied:"Нусхабардорӣ шуд",ok:"✅ Дархост №{id} қабул шуд!",bad:"Рақамро дуруст нависед (9 рақам).",nob:"Танҳо рақамҳои Вавилон-Мобайл: 71, 75, 98, 918, 94, 17.",hno:"❌ Ин рақами Вавилон-Мобайл нест",hok:"✅ Рақами Вавилон-Мобайл",err:"Хатогӣ рух дод. Дархостро тавассути боти Telegram фиристед.",lim:"Дархостҳо аз ҳад зиёданд. Баъдтар кӯшиш кунед.",rec:"Ба шумо мувофиқ: ",
+const TJ = {sh_t:"Бастаҳои интернетии Вавилон-Мобайл: 30 000 МБ — 60 сомонӣ, бе ивази тариф.",wab:"Ҷавоб дар WhatsApp",waw:"Ё ба мо дар WhatsApp нависед:",u_pop:"Маъмул",u_mo:"дар як моҳ",u_q:"Ҷустуҷӯ: тавозун, гудок, дақиқа, SMS…",tgw:"Барои гирифтани ҷавоб (пайваст шуд ё маблағ кофӣ нест) тугмаро пахш кунед:",tgb:"Ҷавобро дар Telegram гиред",copy:"Нусха",call:"Занг",copied:"Нусхабардорӣ шуд",ok:"✅ Дархост №{id} қабул шуд!",bad:"Рақамро дуруст нависед (9 рақам).",nob:"Танҳо рақамҳои Вавилон-Мобайл: 71, 75, 98, 918, 94, 17.",eta:"⏱ Одатан дар 2–10 дақиқа пайваст мешавад. Тавозун: *2001#",hno:"❌ Ин рақами Вавилон-Мобайл нест",hok:"✅ Рақами Вавилон-Мобайл",err:"Хатогӣ рух дод. Дархостро тавассути боти Telegram фиристед.",lim:"Дархостҳо аз ҳад зиёданд. Баъдтар кӯшиш кунед.",rec:"Ба шумо мувофиқ: ",
  c_bal:"Тавозун ва бақия",c_mob:"МобиТОН (гудок)",c_help:"Ёрӣ",
  u1:"Санҷиши тавозун",u2:"Бақияи баста",u3:"Бақияи бастаи 60 000 МБ",u4:"Квота",u5:"Хароҷоти интернет",u6:"Охирин пардохт",
  c_fw:"Интиқоли занг (переадресация)",c_who:"Кӣ занг зад ва рақами пинҳон",c_wait:"Интизории занг",
@@ -421,6 +423,8 @@ function toast(m){const e=$("#toast");e.textContent=m;e.classList.add("on");setT
 function renderPk(){
   $("#grid").innerHTML=Object.entries(P).filter(([,v])=>v[0]===days).map(([k,v])=>`<div class="pk${v[3]?" top":""}">${v[3]?'<span class="hit">ХИТ</span>':""}<div class="d">${t("term_l")}: ${dname(v[0])}</div><div class="mb">${v[1]} <small>МБ</small></div><div class="gb">≈ ${(parseInt(v[1].replace(/\s/g,""))/1000).toLocaleString()} GB</div><div class="pr">${v[2]} <small>${t("som")}</small></div><a href="#order" class="btn ${v[3]?"b-navy":"b-y"}" onclick="pick('${k}')">${t("take")}</a></div>`).join("");
   $("#fpk").innerHTML=Object.keys(P).map(k=>`<option value="${k}"${k===sel?" selected":""}>${pname(k)}</option>`).join("");
+  $("#fpkc").innerHTML=Object.keys(P).sort((a,b)=>P[a][0]-P[b][0]).map(k=>`<button type="button" data-k="${k}"${k===sel?' class="on"':""}>${P[k][3]?"<i>ХИТ</i>":""}<b>${P[k][1]} МБ</b><small>${dname(P[k][0])} · ${P[k][2]} ${t("som")}</small></button>`).join("");
+  if(P.a2){$("#hmb").textContent=P.a2[1];$("#hpr").textContent=P.a2[2]}
 }
 /*ACC*/const ICO={wallet:"M3 7h15a3 3 0 013 3v7a3 3 0 01-3 3H6a3 3 0 01-3-3V7zm0 0l2-3h11v3M16 13h2",phone:"M5 4h4l2 5-2.5 1.5a11 11 0 005 5L15 13l5 2v4a2 2 0 01-2 2A16 16 0 013 6a2 2 0 012-2",sms:"M4 5h16v11H8l-4 4V5zM8 10h8M8 13h5",layers:"M12 3l9 5-9 5-9-5 9-5zM3 13l9 5 9-5",music:"M9 18V5l11-2v13M9 18a3 3 0 11-6 0 3 3 0 016 0zm11-2a3 3 0 11-6 0 3 3 0 016 0z",forward:"M15 5l6 6-6 6M21 11H9a6 6 0 00-6 6v1",eye:"M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12zm10 3a3 3 0 100-6 3 3 0 000 6z",clock:"M12 7v5l3 2M21 12a9 9 0 11-18 0 9 9 0 0118 0z",coins:"M12 8c4.4 0 8-1.3 8-3s-3.6-3-8-3-8 1.3-8 3 3.6 3 8 3zM4 5v6c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 11v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6",help:"M12 21a9 9 0 100-18 9 9 0 000 18zM9.5 9a2.5 2.5 0 115 .5c0 1.5-2.5 2-2.5 3.5M12 17h.01"};
 const L1=()=>lang==="ru"?1:0;
@@ -435,7 +439,8 @@ function renderCodes(){
 function filt(v){v=v.trim().toLowerCase();let any=0;document.querySelectorAll(".acc").forEach(a=>{let n=0;a.querySelectorAll(".ur").forEach(r=>{const ok=!v||r.dataset.s.includes(v);r.style.display=ok?"":"none";n+=ok});a.style.display=n?"":"none";a.classList.toggle("open",!!v&&n>0);any+=n});$("#unone").style.display=any?"none":"block"}
 /*/ACC*/
 function cp(c){navigator.clipboard?.writeText(c).then(()=>toast(t("copied")),()=>toast(c))}
-function pick(k){sel=k;$("#fpk").value=k}
+function pick(k){sel=k;$("#fpk").value=k;document.querySelectorAll("#fpkc button").forEach(b=>b.classList.toggle("on",b.dataset.k===k))}
+document.addEventListener("click",e=>{const b=e.target.closest("#fpkc button");if(b)pick(b.dataset.k)});
 function setLang(l){
   lang=l;document.documentElement.lang=l==="ru"?"ru":"tg";
   document.querySelectorAll(".lang button").forEach(b=>b.classList.toggle("on",b.dataset.l===l));
@@ -456,7 +461,7 @@ $("#form").onsubmit=async e=>{
   try{
     const r=await fetch(API+"/order",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({phone:ph,pkg:$("#fpk").value})});
     const d=await r.json();
-    if(d.ok){ev("generate_lead",{value:P[$("#fpk").value]?.[2],currency:"TJS"});m.className="ok";m.innerHTML=t("ok").replace("{id}",d.id)+(d.tg?'<br><br>'+t("tgw")+'<br><a class="btn b-navy" style="margin-top:10px;width:100%" target="_blank" rel="noopener" href="'+d.tg+'">✈️ '+t("tgb")+'</a>':"")+'<a class="btn" style="margin-top:8px;width:100%;background:#25D366;color:#fff" target="_blank" rel="noopener" href="https://wa.me/992918210100?text='+encodeURIComponent("Ассалому алейкум! Дархост №"+d.id+" аз basta.tj, рақам: "+ph)+'">💬 '+t("wab")+'</a>';$("#fph").value=""}
+    if(d.ok){ev("generate_lead",{value:P[$("#fpk").value]?.[2],currency:"TJS"});m.className="ok";m.innerHTML=t("ok").replace("{id}",d.id)+'<br><small>'+t("eta")+'</small>'+(d.tg?'<br><br>'+t("tgw")+'<br><a class="btn b-navy" style="margin-top:10px;width:100%" target="_blank" rel="noopener" href="'+d.tg+'">✈️ '+t("tgb")+'</a>':"")+'<a class="btn" style="margin-top:8px;width:100%;background:#25D366;color:#fff" target="_blank" rel="noopener" href="https://wa.me/992918210100?text='+encodeURIComponent("Ассалому алейкум! Дархост №"+d.id+" аз basta.tj, рақам: "+ph)+'">💬 '+t("wab")+'</a>';$("#fph").value=""}
     else{m.className="er";m.textContent=d.err==="limit"?t("lim"):t("bad")}
   }catch(_){m.className="er";m.innerHTML=t("err")+' <a href="https://t.me/babilon_packet_bot" style="text-decoration:underline">@babilon_packet_bot</a>'}
   btn.disabled=false;
@@ -469,7 +474,7 @@ $("#shwa").href="https://wa.me/?text="+encodeURIComponent(t("sh_t")+" "+SURL);
 $("#shtg").href="https://t.me/share/url?url="+encodeURIComponent(SURL)+"&text="+encodeURIComponent(t("sh_t"));
 $("#shcp").onclick=()=>{if(navigator.share)navigator.share({title:document.title,text:t("sh_t"),url:SURL}).catch(()=>{});else cp(SURL)};
 // Google Analytics: вставить ID вида G-XXXXXXX
-const GA="GTM-NXHT546G";
+const GA="G-G0XF4PYFXH";
 if(GA){const g=document.createElement("script");g.async=1;g.src="https://www.googletagmanager.com/gtag/js?id="+GA;document.head.appendChild(g);window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments)};gtag("js",new Date());gtag("config",GA)}
 const ev=(n,p)=>{try{window.gtag&&gtag("event",n,p)}catch(_){}};
 if(PAGE==="ru")document.querySelectorAll("[data-l-href]").forEach(a=>a.href="/ru"+a.getAttribute("href"));
