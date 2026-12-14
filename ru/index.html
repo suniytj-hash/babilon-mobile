@@ -574,13 +574,13 @@ $("#form").onsubmit=async e=>{
  if(!P[pkg])return;
  const label=pname(pkg),value=P[pkg][2];
  if(localPreview){m.className="er";m.textContent=tr("Пешнамоиш · Дархост фиристода нашуд.","Предпросмотр · Заявка не отправлена.");return}
- if(active&&active.pkg===pkg&&active.phone===ph&&!["done","none"].includes(active.state)){
+ if(active&&active.pkg===pkg&&active.phone===ph&&!["done","none","price_changed"].includes(active.state)){
   $("#receipt").scrollIntoView({block:"center"});return
  }
  sending=true;$("#fbtn").disabled=true;
  try{
   const d=await request("/order",{phone:ph,pkg});
-  if(!d.ok){m.className="er";m.textContent=d.err==="limit"?t("lim"):t("bad");return}
+  if(!d.ok){m.className="er";m.textContent=d.err==="duplicate"?duplicateNotice():d.err==="limit"?t("lim"):t("bad");return}
   ev("generate_lead",{value,currency:"TJS"});
   if(phone()===ph)$("#fph").value="";
   valid();
@@ -705,11 +705,18 @@ async function watch(a,n=0){
  if(n<180)poll=setTimeout(()=>watch(a,n+1),10000);
  else statusText(tr("Ҳолатро санҷед.","Обновите статус."),"",refreshText(),()=>watch(a))
 }
+function duplicateNotice(){return tr("Дархост барои ин рақам ва баста аллакай дар навбат аст. Лутфан, ҷавобро интизор шавед.","Заявка на этот пакет для этого номера уже в очереди. Дождитесь ответа.")}
 async function retryO(a){
  if(a!==active||a.busy)return;
  a.busy=true;statusText(tr("Ирсол…","Отправка…"));
  try{
   const d=await request("/retry",{id:a.id,tok:a.tok});
+  if(a!==active)return;
+  if(d.err==="duplicate")return statusText(duplicateNotice(),"er",refreshText(),()=>watch(a));
+  if(d.err==="price_changed"){
+   a.state="price_changed";
+   return statusText(tr("Нархро санҷед ва бастаро аз нав интихоб кунед.","Проверьте цену и выберите пакет заново."),"er",tr("Интихоби баста","Выбрать пакет"),()=>$("#pk").scrollIntoView())
+  }
   if(!d.ok)throw Error()
  }catch(_){
   if(a===active)statusText(tr("Дархости такрорӣ тасдиқ нашуд.","Повторная заявка не подтверждена."),"er",refreshText(),()=>watch(a));return
