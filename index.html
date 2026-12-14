@@ -244,6 +244,22 @@ footer b{color:#fff}
  .lang button{min-height:38px}
 }
 @media(max-width:360px){header img{height:24px}.hph svg{display:none}header .w{gap:4px}.hero h1{font-size:29px}}
+#answer{margin:auto;border:0;border-radius:26px;width:min(398px,92vw);max-height:88dvh;padding:32px 22px 22px;text-align:center;color:var(--navy);background:linear-gradient(#fff9db,#fff 50%);box-shadow:0 22px 80px #100d5240}
+#answer::backdrop{background:#100e36a6;backdrop-filter:blur(6px)}
+html:has(#answer[open]){overflow:hidden}
+#answer .dismiss{position:absolute;top:10px;right:10px;width:44px;height:44px;border:0;background:none;color:var(--navy);font-size:26px;cursor:pointer}
+#answer svg{background:#d8f7e7;color:#10824b;border-radius:50%;padding:15px;width:72px;height:72px}
+#answer.bad svg{background:#ffe3e3;color:#c72032}
+#answer h2{font-size:25px;margin:14px 0 8px;line-height:1.2}
+#answer p{margin:10px 0 18px;color:#494662;font-size:15px}
+#answer .btn{width:100%;padding:14px 10px;white-space:normal}
+#answer .check{margin-top:8px;background:#f3f2fc;color:var(--navy);font-size:15px}
+@media(prefers-reduced-motion:no-preference){
+ #answer[open]{animation:answerIn .24s ease-out}
+ #answer[open] path{stroke-dasharray:64;animation:answerDraw .5s ease-out}
+ @keyframes answerIn{from{opacity:0;transform:translateY(12px) scale(.97)}}
+ @keyframes answerDraw{from{stroke-dashoffset:64}to{stroke-dashoffset:0}}
+}
 </style>
 <!--seo-->
 <link rel="alternate" hreflang="tg" href="https://basta.tj/">
@@ -407,6 +423,15 @@ footer b{color:#fff}
 <a href="#contact"><svg viewBox="0 0 24 24"><path d="M3 4h18v13H9l-6 4zM7 9h10M7 13h6"/></svg><span data-t="contacts">Тамос</span></a>
 <a href="#order" class="btn b-navy" data-t="apply">Дархост</a></div>
 <div class="toast" id="toast"></div>
+<dialog id="answer" aria-labelledby="answerTitle" aria-describedby="answerPack answerText">
+ <button type="button" class="dismiss">×</button>
+ <svg viewBox="0 0 48 48" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+ <h2 id="answerTitle"></h2>
+ <strong id="answerPack"></strong>
+ <p id="answerText"></p>
+ <button type="button" class="btn b-navy" id="answerAction"></button>
+ <a class="btn check"></a>
+</dialog>
 
 <script>
 // Адрес бота на Railway (заполнить после `railway domain`)
@@ -603,9 +628,37 @@ document.querySelectorAll(".qopts b,.gd .ico").forEach(el=>{
 setLang(PAGE);
 /*ST*/const SK="bb_ord";const LS=(f,...a)=>{try{return localStorage[f](...a)}catch(_){return null}};
 let active=null,poll;
+const answer=$("#answer");
+const closeAnswer=()=>answer.close();
+$("#answer .dismiss").onclick=closeAnswer;
+$("#answer .dismiss").ariaLabel=tr("Пӯшидан","Закрыть");
+function notifyAnswer(a,j){
+ if(a!==active||!answer.showModal||a.seen===j.st)return;
+ const done=j.st==="done", code=done?j.ussd:"*2001#", pack=P[a.pkg];
+ answer.classList.toggle("bad",!done);
+ $("#answer path").setAttribute("d",done?"M9 25l10 10 21-23":"M24 9v17M24 36v1");
+ $("#answerTitle").textContent=done?tr("Баста пайваст шуд!","Пакет подключён!"):tr("Маблағ кофӣ нест","Недостаточно средств");
+ $("#answerPack").textContent=pack?pack[1]+" МБ · "+dname(pack[0])+" · "+j.price+" "+t("som"):tr("Дархост","Заявка")+" №"+a.id;
+ $("#answerText").textContent=done?tr("Ташаккур барои боварӣ!","Спасибо за доверие!"):tr("Дар тавозуни рақам бояд камаш "+j.price+" сомонӣ бошад.","На балансе должно быть не меньше "+j.price+" сомони.");
+ const button=$("#answerAction"),check=$("#answer .check");
+ button.textContent=done?tr("Фаҳмо","Понятно"):tr("Тавозунро пур кардам — дубора фиристед","Баланс пополнен — повторить");
+ button.onclick=()=>{
+  closeAnswer();
+  if(!done&&a===active){$("#receipt").scrollIntoView({block:"center"});retryO(a)}
+ };
+ check.textContent=(done?tr("Бақияи баста","Остаток пакета"):tr("Тавозун","Баланс"))+" · "+code;
+ check.href="tel:"+encodeURIComponent(code);
+ try{answer.showModal()}catch{return}
+ a.seen=j.st;
+ if(!done)saveReceipt(a);
+ try{navigator.vibrate?.(60)}catch{}
+}
+function saveReceipt(a){
+ LS("setItem",SK,JSON.stringify({id:a.id,tok:a.tok,ts:a.ts,pkg:a.pkg,seen:a.seen}))
+}
 function showReceipt(a){
  clearTimeout(poll);active=a;
- LS("setItem",SK,JSON.stringify({id:a.id,tok:a.tok,ts:a.ts,pkg:a.pkg}));
+ saveReceipt(a);
  const box=$("#receipt");box.hidden=false;
  box.innerHTML='<strong></strong><div class="ordered"></div><div id="ost"></div><div id="tgx"></div><a id="chat" class="btn"></a>';
  box.querySelector("strong").textContent=t("ok").replace("{id}",a.id);
@@ -634,6 +687,8 @@ async function watch(a,n=0){
   if(a!==active)return;
   if(!["done","nobal","new","none"].includes(j.st))throw Error();
   a.state=j.st;
+  if(j.st==="new"&&a.seen){a.seen=null;saveReceipt(a)}
+  if(j.st==="done"||j.st==="nobal")notifyAnswer(a,j);
   $("#tgx").hidden=j.st!=="new";
   if(j.st==="done"||j.st==="none"){
    LS("removeItem",SK);
@@ -659,7 +714,7 @@ async function retryO(a){
  }catch(_){
   if(a===active)statusText(tr("Дархости такрорӣ тасдиқ нашуд.","Повторная заявка не подтверждена."),"er",refreshText(),()=>watch(a));return
  }finally{a.busy=false}
- if(a===active){statusText(t("st_w"));watch(a)}
+ if(a===active){a.seen=null;a.state="new";saveReceipt(a);statusText(t("st_w"));watch(a)}
 }
 try{
  const a=JSON.parse(LS("getItem",SK)||"null");
